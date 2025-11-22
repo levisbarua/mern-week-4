@@ -1,0 +1,27 @@
+import axios from 'axios'
+
+const API_URL = '/api/auth'
+
+export const register = async (username, email, password) => {
+  const response = await axios.post(`${API_URL}/register`, {
+    username,
+    email,
+    password
+  })
+  return response.data
+}
+
+export const login = async (email, password) => {
+  const response = await axios.post(`${API_URL}/login`, {
+    email,
+    password
+  })
+  return response.data
+}
+
+export const getMe = async (token) => {
+  const response = await axios.get(`${API_URL}/me`, {
+    headers: { Authorization: `Bearer ${token}` }
+  })
+  return response.data
+}
